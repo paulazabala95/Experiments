@@ -85,7 +85,7 @@ const EX={
   Happy:{o:1,t:0,h:.62,s:1,mc:.9,mo:.35,b:.45,gx:0,gy:0,hr:0},
   Sad:{o:.8,t:-.75,h:0,s:.95,mc:-.7,mo:0,b:0,gx:0,gy:.45,hr:0},
   Surprised:{o:1,t:0,h:0,s:1.18,mc:0,mo:1,b:0,gx:0,gy:-.1,hr:0},
-  Sleepy:{o:.26,t:-.15,h:0,s:1,mc:.05,mo:0,b:0,gx:0,gy:.5,hr:0},
+  Sleepy:{o:.15,t:-.15,h:0,s:1,mc:.05,mo:0,b:0,gx:0,gy:.5,hr:0},
   Angry:{o:.85,t:.85,h:0,s:1,mc:-.45,mo:0,b:0,gx:0,gy:0,hr:0},
   Love:{o:1,t:0,h:0,s:1,mc:.8,mo:.35,b:.85,gx:0,gy:0,hr:1},
   Shy:{o:.85,t:0,h:.35,s:.92,mc:.3,mo:0,b:1,gx:.6,gy:.5,hr:0}};
@@ -137,6 +137,18 @@ function lids(c,ex,ey,w,h,side,p){
 }
 
 // three curled lashes on the outer top edge of each eye
+// sleeping eye: a soft closed curve with lashes hanging down
+function sleepEye(c,ex,ey,r,side,col,lash){
+  c.strokeStyle=col;c.lineCap='round';c.lineWidth=10;
+  c.beginPath();c.moveTo(ex-r*.8,ey);c.quadraticCurveTo(ex,ey+r*.6,ex+r*.8,ey);c.stroke();
+  if(!lash)return;
+  c.lineWidth=6;
+  for(let i=0;i<3;i++){
+    const f=.35+i*.2,bx=ex+side*r*f*.8,by=ey+r*.3*(1-f*f)+2;
+    const len=14+i*2,tx=bx+side*(6+i*5),ty=by+len;
+    c.beginPath();c.moveTo(bx,by);c.quadraticCurveTo(bx+side*2,by+len*.7,tx,ty);c.stroke();
+  }
+}
 function lashes(c,ex,top,w,side,col,drop){
   c.strokeStyle=col;c.lineWidth=6;c.lineCap='round';
   for(let i=0;i<3;i++){
@@ -174,6 +186,7 @@ function draw(now){
   if(!S.look||reduce){tgx=0;tgy=0;}
   const g=1-Math.exp(-dt*14);gx+=(tgx+T.gx-gx)*g;gy+=(tgy+T.gy-gy)*g;
   const bob=reduce?0:Math.sin(now/700)*3,sp=1+Math.sin(pop*Math.PI)*.06;
+  cur.sl=(cur.sl||0)+((S.ex==='Sleepy'?1:0)-(cur.sl||0))*k;
   const p={...cur,o:Math.max(.04,cur.o*bm)};
   const st=S.style,col=S.col;
 
@@ -182,6 +195,7 @@ function draw(now){
   for(const side of [-1,1]){
     const ex=206+side*80+dx;
     if(p.hr>.5){lx.fillStyle='#ff5c95';const k=1.05*sp+Math.sin(now/180)*.05;heart(lx,ex,ey,k);continue;}
+    if(p.sl>.6&&(st==='round'||st==='glow'||st==='smiley')){sleepEye(lx,ex,ey,st==='round'?50:46,side,col,S.lash);continue;}
     if(st==='sparkle'){
       const r=60*p.s*sp;
       lx.fillStyle='#fff';lx.beginPath();lx.arc(ex,ey,r,0,Math.PI*2);lx.fill();
@@ -221,6 +235,11 @@ function draw(now){
     cx.shadowColor=p.hr>.5?'#ff5c95':(st==='sparkle'?'rgba(255,255,255,.35)':col);cx.shadowBlur=st==='sparkle'?10:26;
     cx.drawImage(lay,0,0);cx.shadowBlur=0;
   }
+  // floating z's while asleep
+  if(p.sl>.6){cx.fillStyle=col;cx.textAlign='center';
+    for(let i=0;i<3;i++){const ph=((now/2600)+i/3)%1;cx.globalAlpha=Math.sin(Math.PI*ph)*p.sl;
+      cx.font=`800 ${16+ph*18}px "Baloo 2",sans-serif`;cx.fillText('z',305+ph*34+Math.sin(ph*9)*4,150-ph*70);}
+    cx.globalAlpha=1;}
   requestAnimationFrame(draw);
 }
 ui();requestAnimationFrame(draw);
