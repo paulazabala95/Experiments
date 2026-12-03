@@ -63,6 +63,7 @@ button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:
       <div class="row">
         <button id="tBlink" aria-pressed="true">Auto blink</button>
         <button id="tLook" aria-pressed="true">Look around</button>
+        <button id="tLash" aria-pressed="false">Eyelashes</button>
         <button id="tDemo" aria-pressed="false">Play all moods</button>
       </div>
     </section>
@@ -76,6 +77,7 @@ const STYLES=[
   {id:'glow',name:'Glow eyes',d:'Two big soft eyes, nothing else'},
   {id:'sparkle',name:'Sparkle eyes',d:'Round eyes with shiny pupils'},
   {id:'smiley',name:'Eyes + mouth',d:'Glow eyes, tiny mouth, blush'},
+  {id:'round',name:'Round eyes',d:'Two glowing circles'},
   {id:'pixel',name:'Pixel',d:'Retro LED look'}];
 // open, tilt(+angry -sad), happy(bottom squint), scale, mouth curve, mouth open, blush, gaze bias x/y, heart
 const EX={
@@ -88,7 +90,7 @@ const EX={
   Love:{o:1,t:0,h:0,s:1,mc:.8,mo:.35,b:.85,gx:0,gy:0,hr:1},
   Shy:{o:.85,t:0,h:.35,s:.92,mc:.3,mo:0,b:1,gx:.6,gy:.5,hr:0}};
 const COLS=['#5ff3ff','#ffffff','#ff7eb6','#7dffb0','#ffc861','#b59bff'];
-const S={style:'glow',ex:'Happy',col:COLS[0],blink:true,look:true,demo:false};
+const S={style:'glow',ex:'Happy',col:COLS[0],blink:true,look:true,demo:false,lash:false};
 const cur={...EX.Happy};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -110,7 +112,7 @@ $('styles').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('exprs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopDemo();setEx(b.dataset.e);}});
 $('cols').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.col=b.dataset.c;ui();}});
 function tog(id,key){$(id).addEventListener('click',()=>{S[key]=!S[key];$(id).setAttribute('aria-pressed',S[key]);if(key==='demo')demoT=0;});}
-tog('tBlink','blink');tog('tLook','look');tog('tDemo','demo');
+tog('tBlink','blink');tog('tLook','look');tog('tDemo','demo');tog('tLash','lash');
 function stopDemo(){S.demo=false;$('tDemo').setAttribute('aria-pressed','false');}
 
 // blink + gaze state
@@ -134,6 +136,16 @@ function lids(c,ex,ey,w,h,side,p){
   c.globalCompositeOperation='source-over';
 }
 
+// three curled lashes on the outer top edge of each eye
+function lashes(c,ex,top,w,side,col,drop){
+  c.strokeStyle=col;c.lineWidth=6;c.lineCap='round';
+  for(let i=0;i<3;i++){
+    const f=.12+i*.15,bx=ex+side*w*f,by=top+drop*(f+.3)+(i===2?w*.05:0)+2;
+    const len=18+i*3,ang=-1.25+i*.42;
+    const tx=bx+side*Math.cos(ang)*len*1.1,ty=by+Math.sin(ang)*len;
+    c.beginPath();c.moveTo(bx,by);c.quadraticCurveTo(bx+side*len*.15,ty+2,tx,ty);c.stroke();
+  }
+}
 function mouth(c,p,col,y0){
   const x=206,y=y0,w=30;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=7;c.lineCap='round';
   if(p.mo>.6&&Math.abs(p.mc)<.2){c.beginPath();c.ellipse(x,y+4,10+p.mo*4,8+p.mo*10,0,0,Math.PI*2);c.fill();return;}
@@ -166,7 +178,7 @@ function draw(now){
   const st=S.style,col=S.col;
 
   lx.clearRect(0,0,412,412);
-  const ey=(st==='sparkle'?196:st==='glow'?206:186)+gy*22+bob,dx=gx*30;
+  const ey=(st==='sparkle'?196:st==='glow'||st==='round'?206:186)+gy*22+bob,dx=gx*30;
   for(const side of [-1,1]){
     const ex=206+side*80+dx;
     if(p.hr>.5){lx.fillStyle='#ff5c95';const k=1.05*sp+Math.sin(now/180)*.05;heart(lx,ex,ey,k);continue;}
@@ -184,10 +196,14 @@ function draw(now){
       lx.globalCompositeOperation='source-over';
       if(p.o<.15){lx.strokeStyle='#fff';lx.lineWidth=7;lx.lineCap='round';lx.beginPath();lx.moveTo(ex-r*.7,ey);lx.quadraticCurveTo(ex,ey+16,ex+r*.7,ey);lx.stroke();}
       lids(lx,ex,ey,2*r,2*r,side,{...p,o:1});
+      if(S.lash)lashes(lx,ex,ey-r*p.o,2*r,side,'#fff',p.t<0?-p.t*r*.9:0);
     }else{
       const w=92*p.s*sp,h=118*p.s*sp*p.o;
-      lx.fillStyle=col;rr(lx,ex,ey,w,Math.max(8,h),30);
-      lids(lx,ex,ey,w,Math.max(8,h),side,p);
+      lx.fillStyle=col;const hh=Math.max(8,h);
+      if(st==='round'){const r=50*p.s*sp;lx.beginPath();lx.ellipse(ex,ey,r,Math.max(4,r*p.o),0,0,Math.PI*2);lx.fill();lids(lx,ex,ey,2*r,Math.max(8,2*r*p.o),side,p);if(S.lash)lashes(lx,ex,ey-r*p.o,2*r,side,col,p.t<0?-p.t*r*p.o:0);continue;}
+      rr(lx,ex,ey,w,hh,30);
+      lids(lx,ex,ey,w,hh,side,p);
+      if(S.lash)lashes(lx,ex,ey-hh/2,w,side,col,p.t<0?-p.t*hh*.5:0);
     }
   }
   if(st==='smiley'||st==='pixel'||st==='sparkle')mouth(lx,p,st==='sparkle'?'#fff':col,st==='sparkle'?300+bob:296+bob);
