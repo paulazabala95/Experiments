@@ -63,7 +63,7 @@ button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:
       <div class="row">
         <button id="tBlink" aria-pressed="true">Auto blink</button>
         <button id="tLook" aria-pressed="true">Look around</button>
-        <button id="tLash" aria-pressed="false">Eyelashes</button>
+        <button id="tLash" aria-pressed="true">Eyelashes</button>
         <button id="tDemo" aria-pressed="false">Play all moods</button>
       </div>
     </section>
@@ -90,7 +90,7 @@ const EX={
   Love:{o:1,t:0,h:0,s:1,mc:.8,mo:.35,b:.85,gx:0,gy:0,hr:1},
   Shy:{o:.85,t:0,h:.35,s:.92,mc:.3,mo:0,b:1,gx:.6,gy:.5,hr:0}};
 const COLS=['#5ff3ff','#ffffff','#ff7eb6','#7dffb0','#ffc861','#b59bff'];
-const S={style:'glow',ex:'Happy',col:COLS[0],blink:true,look:true,demo:false,lash:false};
+const S={style:'round',ex:'Happy',col:COLS[0],blink:true,look:true,demo:false,lash:true};
 const cur={...EX.Happy};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
