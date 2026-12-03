@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Face Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday, playful but tidy: a toy-maker's sample card
+   IDEA the actual round board sitting on a pastel workbench, with the face alive on it
+   PICTURE the 412x412 round screen drawn large, running the real face animation
+   COLOUR lavender ground, deep plum ink, candy pink accent; the screen itself is always black
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT laptop: device left, pickers right; phone: title, device, pickers stacked */
+:root{color-scheme:light dark;--bg:light-dark(#efe8fb,#150f1f);--panel:light-dark(#ffffff,#211833);--ink:light-dark(#22163a,#f1eafc);--soft:light-dark(#6c5a8c,#b7a6d6);--pink:#ff5c95;--line:light-dark(#dccff2,#3a2c55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,5vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.lede{margin:0 0 28px;color:var(--soft);max-width:60ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.dev{display:grid;place-items:center;padding:clamp(12px,3vw,36px);background:var(--panel);border:1px solid var(--line);border-radius:28px;position:sticky;top:16px}
+.bezel{width:min(100%,460px);aspect-ratio:1;border-radius:50%;padding:5.5%;background:radial-gradient(circle at 30% 25%,#5b5f6b,#1d1f25 60%,#0b0c0f);box-shadow:0 18px 30px -18px rgba(30,10,60,.55),inset 0 2px 2px rgba(255,255,255,.25)}
+canvas{display:block;width:100%;height:100%;border-radius:50%;background:#000}
+.cap{margin-top:14px;font-size:14px;color:var(--soft);text-align:center}
+.side{display:grid;gap:18px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.box h2{font:700 22px/1.1 "Baloo 2",system-ui,sans-serif;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:1.5px solid var(--line);background:transparent;padding:8px 12px;text-align:left}
+button:hover{border-color:var(--pink)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.st b{display:block;font-weight:700}.st span{font-size:13px;opacity:.8}
+.ex{text-align:center;font-weight:700}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--panel);box-shadow:0 0 0 1.5px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--pink)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row button{flex:1 1 9em;text-align:center}
+.note{font-size:14px;color:var(--soft);margin:22px 0 0}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.dev{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="band">
+<h1>Pick your robot’s face</h1>
+<p class="lede">This is your ESP32-S3-Touch-LCD-1.46 round screen (412×412), drawn at real size. The face blinks and looks around by itself. Try the styles, expressions and colours, then tell me which one you love.</p>
+<div class="wrap">
+  <section class="dev" aria-label="Robot screen preview">
+    <div class="bezel"><canvas id="scr" width="412" height="412" aria-label="Animated robot face"></canvas></div>
+    <div class="cap" id="cap">Glow eyes · Happy</div>
+  </section>
+  <div class="side">
+    <section class="box"><h2>Style</h2><div class="grid" id="styles"></div></section>
+    <section class="box"><h2>Expression</h2><div class="grid" id="exprs"></div></section>
+    <section class="box"><h2>Eye colour</h2><div class="sw" id="cols"></div></section>
+    <section class="box"><h2>Behaviour</h2>
+      <div class="row">
+        <button id="tBlink" aria-pressed="true">Auto blink</button>
+        <button id="tLook" aria-pressed="true">Look around</button>
+        <button id="tDemo" aria-pressed="false">Play all moods</button>
+      </div>
+    </section>
+  </div>
+</div>
+<p class="note">Next step: the style you pick becomes Arduino code for your board. Later, your own recorded blinks and smiles can plug into the same face.</p>
+</main>
+<script>
+{
+const STYLES=[
+  {id:'glow',name:'Glow eyes',d:'Two big soft eyes, nothing else'},
+  {id:'sparkle',name:'Sparkle eyes',d:'Round eyes with shiny pupils'},
+  {id:'smiley',name:'Eyes + mouth',d:'Glow eyes, tiny mouth, blush'},
+  {id:'pixel',name:'Pixel',d:'Retro LED look'}];
+// open, tilt(+angry -sad), happy(bottom squint), scale, mouth curve, mouth open, blush, gaze bias x/y, heart
+const EX={
+  Neutral:{o:1,t:0,h:0,s:1,mc:.15,mo:0,b:0,gx:0,gy:0,hr:0},
+  Happy:{o:1,t:0,h:.62,s:1,mc:.9,mo:.35,b:.45,gx:0,gy:0,hr:0},
+  Sad:{o:.8,t:-.75,h:0,s:.95,mc:-.7,mo:0,b:0,gx:0,gy:.45,hr:0},
+  Surprised:{o:1,t:0,h:0,s:1.18,mc:0,mo:1,b:0,gx:0,gy:-.1,hr:0},
+  Sleepy:{o:.26,t:-.15,h:0,s:1,mc:.05,mo:0,b:0,gx:0,gy:.5,hr:0},
+  Angry:{o:.85,t:.85,h:0,s:1,mc:-.45,mo:0,b:0,gx:0,gy:0,hr:0},
+  Love:{o:1,t:0,h:0,s:1,mc:.8,mo:.35,b:.85,gx:0,gy:0,hr:1},
+  Shy:{o:.85,t:0,h:.35,s:.92,mc:.3,mo:0,b:1,gx:.6,gy:.5,hr:0}};
+const COLS=['#5ff3ff','#ffffff','#ff7eb6','#7dffb0','#ffc861','#b59bff'];
+const S={style:'glow',ex:'Happy',col:COLS[0],blink:true,look:true,demo:false};
+const cur={...EX.Happy};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+const cv=$('scr'),cx=cv.getContext('2d');
+const lay=document.createElement('canvas');lay.width=lay.height=412;const lx=lay.getContext('2d');
+const px=document.createElement('canvas');px.width=px.height=52;const pxx=px.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function ui(){
+  $('styles').innerHTML=STYLES.map(s=>`<button class="st" data-s="${s.id}" aria-pressed="${s.id===S.style}"><b>${esc(s.name)}</b><span>${esc(s.d)}</span></button>`).join('');
+  $('exprs').innerHTML=Object.keys(EX).map(k=>`<button class="ex" data-e="${k}" aria-pressed="${k===S.ex}">${k}</button>`).join('');
+  $('cols').innerHTML=COLS.map(c=>`<button data-c="${c}" style="background:${c}" aria-label="Colour ${c}" aria-pressed="${c===S.col}"></button>`).join('');
+  $('cap').textContent=STYLES.find(s=>s.id===S.style).name+' · '+S.ex;
+}
+let pop=0;
+function setEx(k){S.ex=k;pop=1;ui();}
+$('styles').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.style=b.dataset.s;pop=1;ui();}});
+$('exprs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopDemo();setEx(b.dataset.e);}});
+$('cols').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.col=b.dataset.c;ui();}});
+function tog(id,key){$(id).addEventListener('click',()=>{S[key]=!S[key];$(id).setAttribute('aria-pressed',S[key]);if(key==='demo')demoT=0;});}
+tog('tBlink','blink');tog('tLook','look');tog('tDemo','demo');
+function stopDemo(){S.demo=false;$('tDemo').setAttribute('aria-pressed','false');}
+
+// blink + gaze state
+let nextBlink=performance.now()+1500,blinkStart=-1,dbl=false;
+let gx=0,gy=0,tgx=0,tgy=0,nextLook=0,demoT=0,last=performance.now();
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,r);c.fill();}
+function heart(c,x,y,k){c.beginPath();c.moveTo(x,y+38*k);c.bezierCurveTo(x-70*k,y-8*k,x-38*k,y-62*k,x,y-28*k);c.bezierCurveTo(x+38*k,y-62*k,x+70*k,y-8*k,x,y+38*k);c.fill();}
+
+function lids(c,ex,ey,w,h,side,p){
+  c.globalCompositeOperation='destination-out';c.fillStyle='#000';
+  const top=ey-h/2,L=ex-w/2-20,R=ex+w/2+20,inR=side<0;
+  if(Math.abs(p.t)>.01){
+    let yi=top,yo=top;
+    if(p.t>0)yi=top+p.t*h*.55;else yo=top+(-p.t)*h*.5;
+    const yL=inR?yo:yi,yR=inR?yi:yo;
+    c.beginPath();c.moveTo(L,yL);c.lineTo(R,yR);c.lineTo(R,top-300);c.lineTo(L,top-300);c.fill();
+  }
+  if(p.h>.01){c.beginPath();c.ellipse(ex,ey+h/2+h*.08,w*.6,p.h*h*.95,0,0,Math.PI*2);c.fill();}
+  c.globalCompositeOperation='source-over';
+}
+
+function mouth(c,p,col,y0){
+  const x=206,y=y0,w=30;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=7;c.lineCap='round';
+  if(p.mo>.6&&Math.abs(p.mc)<.2){c.beginPath();c.ellipse(x,y+4,10+p.mo*4,8+p.mo*10,0,0,Math.PI*2);c.fill();return;}
+  const cy=y+p.mc*34;
+  c.beginPath();c.moveTo(x-w,y);c.quadraticCurveTo(x,cy,x+w,y);
+  if(p.mo>.05&&p.mc>0){c.quadraticCurveTo(x,cy+p.mo*30,x-w,y);c.fill();}
+  c.stroke();
+}
+
+function draw(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  // demo mode cycles moods
+  if(S.demo){demoT-=dt;if(demoT<=0){const ks=Object.keys(EX);setEx(ks[(ks.indexOf(S.ex)+1)%ks.length]);demoT=2.2;}}
+  // ease toward target expression
+  const T=EX[S.ex],k=1-Math.exp(-dt*9);
+  for(const key in T)cur[key]+=(T[key]-cur[key])*(key==='hr'?1:k);
+  pop=Math.max(0,pop-dt*3);
+  // blink
+  let bm=1;
+  if(S.blink&&now>nextBlink&&blinkStart<0){blinkStart=now;}
+  if(blinkStart>=0){const f=(now-blinkStart)/(S.ex==='Sleepy'?320:170);
+    if(f>=1){blinkStart=-1;if(!dbl&&Math.random()<.2){dbl=true;nextBlink=now+120;}else{dbl=false;nextBlink=now+rnd(2000,5200);}}
+    else bm=1-Math.sin(Math.PI*f);}
+  // gaze
+  if(S.look&&!reduce&&now>nextLook){tgx=Math.random()<.35?0:rnd(-1,1);tgy=Math.random()<.5?0:rnd(-.6,.6);nextLook=now+rnd(1200,3800);}
+  if(!S.look||reduce){tgx=0;tgy=0;}
+  const g=1-Math.exp(-dt*14);gx+=(tgx+T.gx-gx)*g;gy+=(tgy+T.gy-gy)*g;
+  const bob=reduce?0:Math.sin(now/700)*3,sp=1+Math.sin(pop*Math.PI)*.06;
+  const p={...cur,o:Math.max(.04,cur.o*bm)};
+  const st=S.style,col=S.col;
+
+  lx.clearRect(0,0,412,412);
+  const ey=(st==='sparkle'?196:st==='glow'?206:186)+gy*22+bob,dx=gx*30;
+  for(const side of [-1,1]){
+    const ex=206+side*80+dx;
+    if(p.hr>.5){lx.fillStyle='#ff5c95';const k=1.05*sp+Math.sin(now/180)*.05;heart(lx,ex,ey,k);continue;}
+    if(st==='sparkle'){
+      const r=60*p.s*sp;
+      lx.fillStyle='#fff';lx.beginPath();lx.arc(ex,ey,r,0,Math.PI*2);lx.fill();
+      const ix=ex+gx*14,iy=ey+gy*12;
+      lx.fillStyle=col==='#ffffff'?'#6a7bff':col;lx.beginPath();lx.arc(ix,iy,r*.62,0,Math.PI*2);lx.fill();
+      lx.fillStyle='#120a1c';lx.beginPath();lx.arc(ix,iy,r*.38,0,Math.PI*2);lx.fill();
+      lx.fillStyle='#fff';lx.beginPath();lx.arc(ix-r*.2,iy-r*.22,r*.16,0,Math.PI*2);lx.fill();
+      lx.beginPath();lx.arc(ix+r*.2,iy+r*.18,r*.07,0,Math.PI*2);lx.fill();
+      // eyelids: top and bottom close toward the middle
+      lx.globalCompositeOperation='destination-out';
+      const open=r*p.o;lx.fillRect(ex-r-4,ey-r-4,2*r+8,r-open+4);lx.fillRect(ex-r-4,ey+open,2*r+8,r-open+4);
+      lx.globalCompositeOperation='source-over';
+      if(p.o<.15){lx.strokeStyle='#fff';lx.lineWidth=7;lx.lineCap='round';lx.beginPath();lx.moveTo(ex-r*.7,ey);lx.quadraticCurveTo(ex,ey+16,ex+r*.7,ey);lx.stroke();}
+      lids(lx,ex,ey,2*r,2*r,side,{...p,o:1});
+    }else{
+      const w=92*p.s*sp,h=118*p.s*sp*p.o;
+      lx.fillStyle=col;rr(lx,ex,ey,w,Math.max(8,h),30);
+      lids(lx,ex,ey,w,Math.max(8,h),side,p);
+    }
+  }
+  if(st==='smiley'||st==='pixel'||st==='sparkle')mouth(lx,p,st==='sparkle'?'#fff':col,st==='sparkle'?300+bob:296+bob);
+
+  cx.fillStyle='#000';cx.fillRect(0,0,412,412);
+  // blush
+  if(st!=='glow'&&p.b>.02){cx.fillStyle=`rgba(255,92,149,${.55*p.b})`;for(const side of [-1,1]){cx.beginPath();cx.ellipse(206+side*118+dx,ey+(st==='sparkle'?72:78),28,14,0,0,Math.PI*2);cx.fill();}}
+  if(st==='pixel'){
+    pxx.clearRect(0,0,52,52);pxx.imageSmoothingEnabled=true;pxx.drawImage(lay,0,0,52,52);
+    cx.imageSmoothingEnabled=false;cx.shadowColor=col;cx.shadowBlur=18;cx.drawImage(px,0,0,412,412);cx.shadowBlur=0;
+    cx.strokeStyle='#000';cx.lineWidth=1.6;cx.beginPath();
+    for(let i=0;i<=52;i++){const v=i*412/52;cx.moveTo(v,0);cx.lineTo(v,412);cx.moveTo(0,v);cx.lineTo(412,v);}cx.stroke();
+    cx.imageSmoothingEnabled=true;
+  }else{
+    cx.shadowColor=p.hr>.5?'#ff5c95':(st==='sparkle'?'rgba(255,255,255,.35)':col);cx.shadowBlur=st==='sparkle'?10:26;
+    cx.drawImage(lay,0,0);cx.shadowBlur=0;
+  }
+  requestAnimationFrame(draw);
+}
+ui();requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
