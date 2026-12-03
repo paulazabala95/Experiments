@@ -194,7 +194,7 @@ function draw(now){
   const ey=(st==='sparkle'?196:st==='glow'||st==='round'?206:186)+gy*22+bob,dx=gx*30;
   for(const side of [-1,1]){
     const ex=206+side*80+dx;
-    if(p.hr>.5){lx.fillStyle='#ff5c95';const k=1.05*sp+Math.sin(now/180)*.05;heart(lx,ex,ey,k);continue;}
+    if(p.hr>.5){lx.fillStyle='#ff5c95';const k=1.05*sp+Math.sin(now/180)*.05;heart(lx,ex,ey,k);if(S.lash)lashes(lx,ex,ey-35*k,104*k,side,'#ff5c95',0);continue;}
     if(p.sl>.6&&(st==='round'||st==='glow'||st==='smiley')){sleepEye(lx,ex,ey,st==='round'?50:46,side,col,S.lash);continue;}
     if(st==='sparkle'){
       const r=60*p.s*sp;
