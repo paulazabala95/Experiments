@@ -65,6 +65,7 @@ button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:
         <button id="tLook" aria-pressed="true">Look around</button>
         <button id="tLash" aria-pressed="true">Eyelashes</button>
         <button id="tDemo" aria-pressed="false">Play all moods</button>
+        <button id="tOld" aria-pressed="false">Old version (for filming)</button>
       </div>
     </section>
   </div>
@@ -90,7 +91,7 @@ const EX={
   Love:{o:1,t:0,h:0,s:1,mc:.8,mo:.35,b:.85,gx:0,gy:0,hr:1},
   Shy:{o:.85,t:0,h:.35,s:.92,mc:.3,mo:0,b:1,gx:.6,gy:.5,hr:0}};
 const COLS=['#5ff3ff','#ffffff','#ff7eb6','#7dffb0','#ffc861','#b59bff'];
-const S={style:'round',ex:'Happy',col:'#ffffff',blink:true,look:true,demo:false,lash:true};
+const S={style:'round',ex:'Happy',col:'#ffffff',blink:true,look:true,demo:false,lash:true,old:false};
 const cur={...EX.Happy};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -112,7 +113,7 @@ $('styles').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('exprs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopDemo();setEx(b.dataset.e);}});
 $('cols').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.col=b.dataset.c;ui();}});
 function tog(id,key){$(id).addEventListener('click',()=>{S[key]=!S[key];$(id).setAttribute('aria-pressed',S[key]);if(key==='demo')demoT=0;});}
-tog('tBlink','blink');tog('tLook','look');tog('tDemo','demo');tog('tLash','lash');
+tog('tBlink','blink');tog('tLook','look');tog('tDemo','demo');tog('tLash','lash');tog('tOld','old');
 function stopDemo(){S.demo=false;$('tDemo').setAttribute('aria-pressed','false');}
 
 // blink + gaze state
@@ -194,8 +195,8 @@ function draw(now){
   const ey=(st==='sparkle'?196:st==='glow'||st==='round'?206:186)+gy*22+bob,dx=gx*30;
   for(const side of [-1,1]){
     const ex=206+side*80+dx;
-    if(p.hr>.5){lx.fillStyle='#ff5c95';const k=1.05*sp+Math.sin(now/180)*.05;heart(lx,ex,ey,k);if(S.lash)lashes(lx,ex,ey-35*k,104*k,side,'#ff5c95',0);continue;}
-    if(p.sl>.6&&(st==='round'||st==='glow'||st==='smiley')){sleepEye(lx,ex,ey,st==='round'?50:46,side,col,S.lash);continue;}
+    if(p.hr>.5){lx.fillStyle='#ff5c95';const k=1.05*sp+Math.sin(now/180)*.05;heart(lx,ex,ey,k);if(S.lash&&!S.old)lashes(lx,ex,ey-35*k,104*k,side,'#ff5c95',0);continue;}
+    if(p.sl>.6&&!S.old&&(st==='round'||st==='glow'||st==='smiley')){sleepEye(lx,ex,ey,st==='round'?50:46,side,col,S.lash);continue;}
     if(st==='sparkle'){
       const r=60*p.s*sp;
       lx.fillStyle='#fff';lx.beginPath();lx.arc(ex,ey,r,0,Math.PI*2);lx.fill();
@@ -236,7 +237,7 @@ function draw(now){
     cx.drawImage(lay,0,0);cx.shadowBlur=0;
   }
   // floating z's while asleep
-  if(p.sl>.6){cx.fillStyle=col;cx.textAlign='center';
+  if(p.sl>.6&&!S.old){cx.fillStyle=col;cx.textAlign='center';
     for(let i=0;i<3;i++){const ph=((now/2600)+i/3)%1;cx.globalAlpha=Math.sin(Math.PI*ph)*p.sl;
       cx.font=`800 ${16+ph*18}px "Baloo 2",sans-serif`;cx.fillText('z',305+ph*34+Math.sin(ph*9)*4,150-ph*70);}
     cx.globalAlpha=1;}
