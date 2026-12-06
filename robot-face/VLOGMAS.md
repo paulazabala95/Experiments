@@ -1,79 +1,108 @@
-# Vlogmas: Building My Little Robot 🤖🎄
+# Vlogmas: Building Pip 🤖🎄
 
-19 episodes, 6–24 December. Episodes 1–8 re-create what's already done, and episodes 9–19 film the build as it happens.
+19 episodes, 6–24 December.
+- **Part 1 (ep 1–10):** re-create what's already done, from the first idea on 20 November to the new face.
+- **Part 2 (ep 11–19):** film the build as it happens.
+
+Pip is a small desk companion robot with an animated face on a round touch screen, one waving arm and a pastel-pink 3D-printed body. Pip is connected to n8n so it can react to real things in your day.
 
 **Every episode has the same shape (30–60 s):**
-1. **Wake-up (2 s):** the robot's eyes open. Use the same shot every day.
+1. **Wake-up (2 s):** Pip's eyes open. Use the same shot every day.
 2. **Hook (3 s):** one line, also written as on-screen text.
-3. **The story (20–40 s):** the shots listed below.
-4. **Robot payoff (5 s):** the new face or reaction.
+3. **The story (20–40 s):** the shots below.
+4. **Payoff (5 s):** the new thing, seen or working.
 5. **Cliffhanger (3 s):** what happens tomorrow.
-
-**Where the "already done" footage comes from:**
-- **The chat with Claude:** screen-record yourself scrolling through this conversation on your phone or laptop.
-- **The face designer:** open the Robot Face Preview and click through the styles and moods while screen-recording.
-- **Before and after:** the preview's **Old version (for filming)** button shows the earlier Sleepy and Love faces, for episodes 5 and 6.
-- **You:** film your hands, the board and your face at your desk, then add a voiceover.
 
 ---
 
-## Part 1: what's already done (re-create these)
+## Where Part 1's footage comes from
 
-### Ep 1 · 6 Dec · The idea
-- **Hook:** "I'm building a tiny robot and I have no idea how 🤖"
-- **Shots:** close-up of the round board in your hand · the screen turning on · you looking at it, curious
-- **Say:** "This is an ESP32 with a round screen. I want it to have a face that blinks and smiles. I saw a tool where you record your own face to animate it… so let's find out how."
-- **Payoff:** the board's screen glowing
-- **Cliffhanger:** "Tomorrow I ask AI how to give it a face."
+| Footage | How to get it |
+|---|---|
+| **3D body models** | Install **OpenSCAD** (free, openscad.org) → open `body/robot.scad` → press **F5** → drag to rotate while screen-recording. |
+| **The rejected round head** | Same, but open `body/robot_round.scad`. |
+| **The rejected pink + purple version** | In `robot.scad`, change line 7 to `accent = [0.75,0.6,1];` → F5 → record → change it back. |
+| **Final body picture** | `previews/body_v3_final.png` |
+| **Pip's first faces** | `previews/pip_faces_preview.png` |
+| **The new face designs** | The Robot Face Preview page. Click styles and moods while screen-recording. Its **Old version (for filming)** button shows the earlier Sleepy and Love faces. |
+| **Your chats with Claude** | Screen-record yourself scrolling through them. Your real messages make the story feel genuine. |
+| **Parts and orders** | Screenshots of the Amazon orders, the real board and the servo in your hand. |
+| **Drake printing** | Ask Drake for a phone clip or time-lapse of the printer. Even 5 seconds is gold. |
+| **You** | Hands at your desk, your reactions, plus voiceover. |
 
-### Ep 2 · 7 Dec · Asking AI how it works
-- **Hook:** "I asked AI how to give my robot a face"
-- **Shots:** screen recording of your first message to Claude · scroll to the "recorded vs live" explanation · you nodding or laughing at the camera
-- **Say:** "Turns out you can copy your face live with a webcam, OR record it once and the robot plays it forever. I want my robot to have its own personality, so: recorded."
-- **Payoff:** the line "You don't sound dumb at all" (a nice, relatable moment)
-- **Cliffhanger:** "Tomorrow: designing its face."
+---
 
-### Ep 3 · 8 Dec · The first face designs
-- **Hook:** "Which robot face would you pick? 👀"
-- **Shots:** screen recording of the preview · click Glow → Sparkle → Eyes + mouth → Pixel · try a few moods on each
-- **Say:** "Before touching the robot, I designed its face in the browser. Four styles. I couldn't decide…"
-- **Payoff:** a quick montage of all four styles blinking
-- **CTA:** "Which one would you choose? Comment 1, 2, 3 or 4."
+## Part 1: the story so far (re-create these)
 
-### Ep 4 · 9 Dec · Round eyes + lashes
-- **Hook:** "My robot needed eyelashes 💅"
-- **Shots:** screen recording of you typing "what about round eyes? or maybe with lashes?" · then the preview: Round eyes · switch Eyelashes on · Happy
-- **Say:** "I asked for round eyes… and lashes. And it just added them."
-- **Payoff:** the Happy face with lashes, squinting
-- **Cliffhanger:** "But how does it change expressions? Tomorrow."
+### Ep 1 · 6 Dec · Meet Pip (the idea)
+- **Hook:** "I'm building a tiny robot for my desk 🤖"
+- **Shots:** your desk, empty spot where Pip will live · scroll through your first chat with Claude · the final body picture as a teaser
+- **Say:** "I wanted a little desk companion. A face that blinks, an arm that waves, and connected to my AI workflows so it reacts to my day. Its name is Pip."
+- **Payoff:** the pink Pip render, slowly zooming in
+- **Cliffhanger:** "First problem: what is Pip's brain?"
 
-### Ep 5 · 10 Dec · Teaching it to sleep
-- **Hook:** "I designed how my robot sleeps 😴"
-- **Shots:** preview with **Old version (for filming)** ON → Sleepy (the squinty "before") · screen recording of your message "can sleepy be more like rounded lines with lashes?" · switch Old version OFF → Happy → Sleepy (the eyes close into curves, z's float up)
-- **Say:** "The first sleepy face was just squinty. I wanted it peacefully asleep, so now it closes its eyes and little z's float up."
-- **Payoff:** a slow 5-second shot of the z's
-- **Cliffhanger:** "Next: what happens when it falls in love."
+### Ep 2 · 7 Dec · Choosing Pip's brain
+- **Hook:** "This €36 board will be my robot's brain"
+- **Shots:** the round-screen board (photo or real) · close-ups of what it has: touchscreen, speaker, microphone, motion sensor · the tiny SG90 servo · Amazon order screenshots
+- **Say:** "A round 1.46-inch touchscreen with Wi-Fi, a speaker, a mic and a motion sensor, all on one board. Plus a tiny motor for the arm."
+- **Payoff:** board + servo side by side in your palm
+- **Cliffhanger:** "Next: giving Pip a body."
 
-### Ep 6 · 11 Dec · Love eyes (and my first bug!)
-- **Hook:** "My robot's heart eyes were broken 💔"
-- **Shots:** preview with **Old version (for filming)** ON → Love (hearts without lashes) · your message "the love one still doesn't show lashes" · switch Old version OFF: lashes on the hearts
-- **Say:** "Heart eyes… but no lashes. Turns out the lashes switch kept turning itself off. Fixed. My first bug report!"
-- **Payoff:** pulsing heart eyes with lashes + blush
-- **Cliffhanger:** "Tomorrow I choose its final look."
+### Ep 3 · 8 Dec · Designing the body (version 1)
+- **Hook:** "My robot's first body was… round"
+- **Shots:** OpenSCAD: `robot_round.scad` rotating · then the pink + purple version
+- **Say:** "I designed the body with AI as code you can 3D print. First a round head. Then pink and purple. Neither felt like Pip yet."
+- **Payoff:** a quick flip between the two rejected versions
+- **CTA:** "Which do you prefer? The next one is coming tomorrow."
 
-### Ep 7 · 12 Dec · The final face
-- **Hook:** "Meet my robot's final face 🤍"
-- **Shots:** preview → Round eyes, white, lashes · press **Play all moods** and let it cycle
-- **Say:** "Round white eyes, lashes in every mood. Happy is its home face. And it blinks and looks around on its own."
-- **Payoff:** the full moods montage
-- **CTA:** "Which mood is your favourite?"
+### Ep 4 · 9 Dec · The final body
+- **Hook:** "This is Pip's final body 💗"
+- **Shots:** OpenSCAD: `robot.scad` rotating slowly · zoom in on the heart on its chest, the antennas, the little feet, the waving arm
+- **Say:** "Rounded-square head, pear-shaped body, a heart on its chest. Pastel pink with sage green arms and antennas."
+- **Payoff:** the full 360° turn
+- **Cliffhanger:** "But I don't own a 3D printer…"
 
-### Ep 8 · 13 Dec · The code arrives
-- **Hook:** "This is the code that will bring my robot to life"
-- **Shots:** scroll through `RobotFace.ino` · zoom in on the moods list and the "naps after 90 seconds" line · the setup guide
-- **Say:** "Claude wrote the code and a step-by-step guide for a total beginner. It even naps after 90 seconds awake. Same."
-- **Payoff:** the board next to the laptop, ready
-- **Cliffhanger:** "Tomorrow: the first upload. Will it work?"
+### Ep 5 · 10 Dec · Sending it to Drake to print
+- **Hook:** "My friend is 3D printing my robot"
+- **Shots:** the folder of parts (8 files) · the "README for Drake" with colours and print settings · Drake's printer clip if you have it
+- **Say:** "Eight parts. Pink for the head and body, sage green for the arms and antennas. Drake prints the face plate first as a test, to check that the screen fits."
+- **Payoff:** printer footage or the parts list
+- **Cliffhanger:** "Meanwhile: Pip's first face."
+
+### Ep 6 · 11 Dec · Pip's first face
+- **Hook:** "My robot's first face (version 1)"
+- **Shots:** `pip_faces_preview.png`, zooming from mood to mood: neutral, happy, love, sleepy, surprised, sad, thinking · the speech bubble "Blackbird on the balcony!"
+- **Say:** "Seven moods, random blinks, and a speech bubble so Pip can tell me things."
+- **Payoff:** the speech bubble
+- **Cliffhanger:** "Why would a robot talk about blackbirds? Tomorrow."
+
+### Ep 7 · 12 Dec · Making Pip useful with n8n
+- **Hook:** "My desk robot is connected to my AI workflows"
+- **Shots:** n8n canvas (or a screen recording of the chat about it) · a list of ideas on screen: meeting heads-up, renewal closed 🎉, bird of the day, hydration nudge, Dutch word of the day
+- **Say:** "Pip can receive messages from n8n. A deal closes, Pip waves. Meeting in five minutes, Pip taps. A blackbird sings on my balcony, Pip tells me."
+- **Payoff:** "Blackbird on the balcony!" bubble again, now with context
+- **CTA:** "What would you want your desk robot to tell you?"
+
+### Ep 8 · 13 Dec · Redesigning the face
+- **Hook:** "I wasn't happy with my robot's face, so I redesigned it"
+- **Shots:** your message "i saw a tool that allows me to record myself and blink and smile" · the face preview: Glow → Sparkle → Eyes + mouth → Pixel → Round eyes · turn on lashes
+- **Say:** "I wanted it cuter. I tried four styles, then asked for round eyes… with lashes."
+- **Payoff:** Round eyes + lashes, Happy
+- **Cliffhanger:** "But how does Pip sleep?"
+
+### Ep 9 · 14 Dec · Sleepy and love (and a bug)
+- **Hook:** "I designed how my robot falls asleep 😴"
+- **Shots:** preview with **Old version** ON → Sleepy (squinty) → your message asking for "rounded lines with lashes" → Old version OFF → Sleepy with curves and z's · then Love: old version without lashes → "the love one still doesn't show lashes" → fixed
+- **Say:** "Peacefully asleep with little z's. And heart eyes that finally got their lashes."
+- **Payoff:** z's floating up, then pulsing hearts
+- **Cliffhanger:** "Tomorrow: the final face."
+
+### Ep 10 · 15 Dec · The final face
+- **Hook:** "Pip's final face 🤍"
+- **Shots:** preview: round white eyes with lashes → **Play all moods** · scroll through the code
+- **Say:** "Round white eyes, lashes in every mood. It blinks, looks around and even naps by itself."
+- **Payoff:** the moods montage
+- **Cliffhanger:** "Now it's time to build the real thing."
 
 ---
 
@@ -81,23 +110,24 @@
 
 | Ep | Date | Episode | Key shot |
 |---|---|---|---|
-| 9 | 14 Dec | Installing the Arduino IDE ("I've never used this") | the download bar, choosing ESP32S3 Dev Module |
-| 10 | 15 Dec | **The first upload** 🎉 | your face when the eyes appear for the first time |
-| 11 | 16 Dec | What went wrong and how I fixed it | the error message → the fix → it works |
-| 12 | 17 Dec | All its moods on the real screen | typing "love" in the Serial Monitor → heart eyes |
-| 13 | 18 Dec | **Name the robot** (ask the comments) | the robot looking around, as if listening |
-| 14 | 19 Dec | Teaching it to feel touch | a finger tapping the screen → surprised |
-| 15 | 20 Dec | Petting it gives heart eyes 💕 | a slow stroke → love eyes |
-| 16 | 21 Dec | Making it a body (cardboard / clay / 3D print) | a time-lapse of building the body |
-| 17 | 22 Dec | Christmas face: snow or a Santa hat on screen | the robot next to the tree |
-| 18 | 23 Dec | Recording my own blink and putting it on the robot | your blink on the webcam → the same blink on the robot |
-| 19 | 24 Dec | **Final reveal** + the robot says merry Christmas | the robot in its body, waking up |
+| 11 | 16 Dec | **Unboxing the board** + measuring it | calipers on the board, "47 mm… does it fit?" |
+| 12 | 17 Dec | The face plate fit test (Drake's first print) | the board clicking into the ring, or the fail + fix |
+| 13 | 18 Dec | **First upload: Pip's face comes alive** 🎉 | your reaction when the eyes open for the first time |
+| 14 | 19 Dec | Bugs and fixes | the error → the fix → it works |
+| 15 | 20 Dec | **Assembling the body** | a time-lapse of parts coming together, head on the neck |
+| 16 | 21 Dec | Wiring the arm: Pip's first wave 👋 | the arm moving for the first time |
+| 17 | 22 Dec | Touch reactions: tap = happy + wave, hold = love, shake = surprised | your finger → Pip reacting |
+| 18 | 23 Dec | Pip's first n8n skill | a real trigger, e.g. a calendar event → Pip taps |
+| 19 | 24 Dec | **Final reveal** + Pip wishes everyone a merry Christmas · teaser: the balcony bird station in January 🐦 | Pip on your desk, waking up, waving |
+
+**If parts arrive late:** move Part 2 episodes later, or add a "waiting for parts" episode, like ideas for Pip's skills or a bird-station teaser. Part 1 buys you 10 days.
 
 ---
 
 ## Filming tips
-- **Screen glare:** tap the robot's screen in your camera app and slide the exposure down so the eyes aren't white blobs.
-- **Overhead shots:** a cheap phone stand makes your hands, the board and the laptop look great.
-- **Batch Part 1:** episodes 1–8 can all be recorded in one or two sessions, because the footage already exists.
-- **Captions:** on-screen hook text + "Day X of 19" + one question + hashtags:
-  #vlogmas #robot #esp32 #arduino #womenintech #diy
+- **Screen glare:** tap Pip's screen in your camera app and lower the exposure so the eyes aren't white blobs.
+- **Overhead shots:** a cheap phone stand for hands + parts + laptop.
+- **Batch Part 1:** all 10 episodes can be recorded in two sessions, because the footage already exists.
+- **Same desk, same light** every day makes the series feel like one story.
+- **Captions:** on-screen hook text + "Day X of 19" + a question + hashtags:
+  #vlogmas #robot #esp32 #3dprinting #n8n #womenintech #diy
