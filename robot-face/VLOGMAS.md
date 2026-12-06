@@ -110,7 +110,8 @@ Pip is a small desk companion robot with an animated face on a round touch scree
 
 | Ep | Date | Episode | Key shot |
 |---|---|---|---|
-| 11 | 16 Dec | **Unboxing the board** + measuring it | calipers on the board, "47 mm… does it fit?" |
+| 11 | 16 Dec | **Plot twist: Pip is yellow!** Drake's video of the print + unboxing the board · ask: keep yellow or make it pink? | Drake's clip: the yellow head turning, the teal antennas |
+| 11b | (bonus) | Holding the real Pip body for the first time + measuring the board: does it fit? | the board going into the face plate |
 | 12 | 17 Dec | The face plate fit test (Drake's first print) | the board clicking into the ring, or the fail + fix |
 | 13 | 18 Dec | **First upload: Pip's face comes alive** 🎉 | your reaction when the eyes open for the first time |
 | 14 | 19 Dec | Bugs and fixes | the error → the fix → it works |
