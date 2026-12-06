@@ -1,0 +1,3 @@
+# never upload Wi-Fi details
+firmware/Pip/pip_secrets.h
+*.zip

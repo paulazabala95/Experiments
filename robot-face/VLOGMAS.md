@@ -26,8 +26,8 @@ Pip is a small desk companion robot with an animated face on a round touch scree
 | **Pip's first faces** | `previews/pip_faces_preview.png` |
 | **The new face designs** | The Robot Face Preview page. Click styles and moods while screen-recording. Its **Old version (for filming)** button shows the earlier Sleepy and Love faces. |
 | **Your chats with Claude** | Screen-record yourself scrolling through them. Your real messages make the story feel genuine. |
-| **Parts and orders** | Screenshots of the Amazon orders, the real board and the servo in your hand. |
-| **Drake printing** | Ask Drake for a phone clip or time-lapse of the printer. Even 5 seconds is gold. |
+| **Parts and orders** | Screenshots of your orders, the real board and the servo in your hand. |
+| **The 3D printing** | Ask your friend for a phone clip or time-lapse of the printer. Even 5 seconds is gold. |
 | **You** | Hands at your desk, your reactions, plus voiceover. |
 
 ---
@@ -43,7 +43,7 @@ Pip is a small desk companion robot with an animated face on a round touch scree
 
 ### Ep 2 · 7 Dec · Choosing Pip's brain
 - **Hook:** "This €36 board will be my robot's brain"
-- **Shots:** the round-screen board (photo or real) · close-ups of what it has: touchscreen, speaker, microphone, motion sensor · the tiny SG90 servo · Amazon order screenshots
+- **Shots:** the round-screen board (photo or real) · close-ups of what it has: touchscreen, speaker, microphone, motion sensor · the tiny SG90 servo · screenshots of your orders
 - **Say:** "A round 1.46-inch touchscreen with Wi-Fi, a speaker, a mic and a motion sensor, all on one board. Plus a tiny motor for the arm."
 - **Payoff:** board + servo side by side in your palm
 - **Cliffhanger:** "Next: giving Pip a body."
@@ -62,10 +62,10 @@ Pip is a small desk companion robot with an animated face on a round touch scree
 - **Payoff:** the full 360° turn
 - **Cliffhanger:** "But I don't own a 3D printer…"
 
-### Ep 5 · 10 Dec · Sending it to Drake to print
+### Ep 5 · 10 Dec · Sending it to a friend to print
 - **Hook:** "My friend is 3D printing my robot"
-- **Shots:** the folder of parts (8 files) · the "README for Drake" with colours and print settings · Drake's printer clip if you have it
-- **Say:** "Eight parts. Pink for the head and body, sage green for the arms and antennas. Drake prints the face plate first as a test, to check that the screen fits."
+- **Shots:** the folder of parts (8 files) · the printing README with colours and print settings · your friend's printer clip if you have it
+- **Say:** "Eight parts. Pink for the head and body, sage green for the arms and antennas. My friend prints the face plate first as a test, to check that the screen fits."
 - **Payoff:** printer footage or the parts list
 - **Cliffhanger:** "Meanwhile: Pip's first face."
 
@@ -110,9 +110,9 @@ Pip is a small desk companion robot with an animated face on a round touch scree
 
 | Ep | Date | Episode | Key shot |
 |---|---|---|---|
-| 11 | 16 Dec | **Plot twist: Pip is yellow!** Drake's video of the print + unboxing the board · ask: keep yellow or make it pink? | Drake's clip: the yellow head turning, the teal antennas |
+| 11 | 16 Dec | **Plot twist: Pip is yellow!** My friend's video of the print + unboxing the board · ask: keep yellow or make it pink? | your friend's clip: the yellow head turning, the teal antennas |
 | 11b | (bonus) | Holding the real Pip body for the first time + measuring the board: does it fit? | the board going into the face plate |
-| 12 | 17 Dec | The face plate fit test (Drake's first print) | the board clicking into the ring, or the fail + fix |
+| 12 | 17 Dec | The face plate fit test (the first print) | the board clicking into the ring, or the fail + fix |
 | 13 | 18 Dec | **First upload: Pip's face comes alive** 🎉 | your reaction when the eyes open for the first time |
 | 14 | 19 Dec | Bugs and fixes | the error → the fix → it works |
 | 15 | 20 Dec | **Assembling the body** | a time-lapse of parts coming together, head on the neck |
